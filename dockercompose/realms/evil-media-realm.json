@@ -1,0 +1,44 @@
+{
+  "realm": "evil-media",
+  "enabled": true,
+  "roles": {
+  "realm": [
+    {
+      "name": "user",
+      "description": "normal user"
+    },
+    {
+      "name": "admin",
+      "description": "admin privileges"
+    }
+  ]
+  },
+  "users": [
+    {
+      "username": "maxi",
+      "enabled": true,
+      "email": "maxi@example.com",
+      "firstName": "Maximilian",
+      "lastName": "Busch",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "maxi",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [ "user", "admin"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "evil-media-frontend",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true
+    }
+  ]
+}
